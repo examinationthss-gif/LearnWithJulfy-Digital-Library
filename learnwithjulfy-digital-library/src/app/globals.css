@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+:root{--navy:#08152f;--navy2:#10254b;--gold:#d9b65e;--gold-light:#f1dfa5;--ink:#202321;--muted:#77776f;--paper:#f8f6f0;--line:#e6dfcf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri","Noto Serif Bengali",serif}
+a{color:inherit;text-decoration:none}
+.site-header{height:78px;padding:0 clamp(22px,6vw,92px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #eee9de}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:700;letter-spacing:.02em;color:var(--navy)}
+.brand small{display:block;font:600 9px Cinzel,serif;letter-spacing:.22em;color:#9a7a36;margin-top:2px}
+.brand-mark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;font:600 14px Cinzel,serif;color:#9a7a36}
+.site-header nav{display:flex;gap:34px;font:600 11px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#555}
+.site-header nav a:hover{color:#9a7a36}
+.hero{min-height:650px;padding:105px 24px 38px;text-align:center;color:#f4e8c6;background:radial-gradient(ellipse at 50% 0%,#1c3766 0%,#0c1c3b 45%,#050d20 100%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(217,182,94,.15);transform:rotate(45deg);top:120px;left:calc(50% - 250px);pointer-events:none}
+.hero:after{transform:rotate(0deg);width:420px;height:420px;top:160px;left:calc(50% - 210px);border-style:dashed;opacity:.5}
+.hero>*{position:relative;z-index:1}
+.hero-ornament{font-size:35px;color:var(--gold);margin-bottom:18px}
+.eyebrow{font:600 10px Cinzel,serif;letter-spacing:.26em;color:var(--gold);margin:0 0 22px}
+.hero h1{font:500 clamp(48px,7vw,84px)/.98 "Cormorant Garamond",serif;letter-spacing:-.025em;margin:0 auto 25px}
+.hero h1 em,.about-section h2 em{color:var(--gold);font-weight:500}
+.hero-copy{max-width:510px;margin:0 auto 30px;color:#c6c9d1;font-size:16px;line-height:1.9}
+.gold-button{display:inline-flex;align-items:center;gap:30px;padding:14px 22px;border:1px solid var(--gold);color:var(--gold-light);font:600 10px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.gold-button:hover{background:var(--gold);color:var(--navy)}
+.gold-button span{font-size:17px}
+.hero-index{max-width:760px;margin:85px auto 0;padding-top:18px;border-top:1px solid rgba(217,182,94,.35);display:flex;justify-content:space-between;color:#b9a775;font:10px Cinzel,serif;letter-spacing:.16em}
+.library-section{max-width:1100px;margin:auto;padding:95px 30px 100px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:38px}
+.eyebrow.dark{color:#9b7c3c;margin-bottom:8px}
+.section-heading h2{font:600 clamp(34px,4vw,48px) "Cormorant Garamond",serif;color:var(--navy);margin:0}
+.count{font:10px Cinzel,serif;letter-spacing:.15em;color:#8e805f}
+.publication-card{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:clamp(35px,7vw,90px);align-items:center;padding:42px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 55px rgba(26,29,34,.06)}
+.cover-link{display:block;max-width:340px;width:100%;margin:auto}
+.issue-cover{aspect-ratio:2/3;padding:10px;background:linear-gradient(145deg,#102750,#07132d 65%,#142b52);box-shadow:0 16px 34px rgba(7,19,45,.24);color:var(--gold-light);position:relative}
+.cover-border{height:100%;border:1px solid var(--gold);outline:1px solid rgba(217,182,94,.35);outline-offset:-7px;display:flex;align-items:center;flex-direction:column;text-align:center;padding:12% 9%;position:relative}
+.cover-border:before,.cover-border:after{content:"✧";position:absolute;color:var(--gold);font-size:24px}
+.cover-border:before{top:8px;left:12px}.cover-border:after{bottom:8px;right:12px}
+.cover-top{font-family:serif;font-size:clamp(13px,2vw,18px);color:var(--gold);margin-bottom:15%}
+.cover-kicker{font:9px Cinzel,serif;letter-spacing:.2em;color:#d6c18d}
+.cover-title{font:600 clamp(28px,4vw,43px)/1.35 "Noto Serif Bengali",serif;color:#f0d88f;margin:17% 0 8%;text-shadow:0 2px 10px #000}
+.cover-subtitle{font:500 clamp(13px,1.5vw,17px) "Noto Serif Bengali",serif;color:#e6d9b8;line-height:1.8}
+.cover-rule{width:55%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12% auto 8%}
+.cover-volume{font:500 15px "Noto Serif Bengali",serif;color:var(--gold)}
+.cover-bottom{margin-top:auto;font:8px Cinzel,serif;letter-spacing:.13em;color:#b7a16d}
+.publication-info{padding:12px 0}
+.issue-label{display:flex;gap:18px;align-items:center;font:600 9px Cinzel,serif;letter-spacing:.16em;color:#9b7c3c}
+.issue-label span+span{padding-left:18px;border-left:1px solid var(--line)}
+.publication-info h3{font:600 clamp(31px,4vw,45px)/1.35 "Noto Serif Bengali",serif;color:var(--navy);margin:22px 0 4px}
+.subtitle{font:500 17px "Noto Serif Bengali",serif;color:#947b45;margin:0 0 18px}
+.description{max-width:560px;color:#65665f;line-height:1.9;margin:0 0 24px}
+.metadata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 25px}
+.metadata div{display:flex;flex-direction:column;gap:4px}.metadata dt{font:9px Cinzel,serif;letter-spacing:.12em;color:#9a8b6b;text-transform:uppercase}.metadata dd{margin:0;font-size:14px;color:#333}
+.read-button{display:inline-flex;justify-content:space-between;align-items:center;gap:35px;background:var(--navy);color:#f2dfaa;padding:15px 20px;font:600 10px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.read-button:hover{background:#173665}.read-button span{font-size:17px}
+.free-note{font-size:12px;color:#93845f;margin:15px 0 0}
+.archive-note{text-align:center;color:#8a887e;font-size:13px;margin:28px 0 0}
+.about-section{padding:90px 24px 100px;text-align:center;background:#eeeae0}
+.about-section h2{font:600 clamp(40px,5vw,62px)/1.05 "Cormorant Garamond",serif;color:var(--navy);margin:0 0 20px}
+.about-section h2 em{color:#a17e37}
+.about-section>p:last-child{max-width:550px;margin:auto;color:#66665f;line-height:1.9}
+.site-footer{background:#07132b;color:#b8b5a8;text-align:center;padding:42px 20px 35px}
+.footer-brand{font:700 27px "Cormorant Garamond",serif;color:var(--gold-light)}
+.site-footer p{font-size:12px;margin:5px 0 20px}.site-footer span{font:9px Cinzel,serif;letter-spacing:.1em;color:#858a96}
+@media(max-width:760px){.site-header{height:68px;padding:0 18px}.brand{font-size:22px}.site-header nav{gap:16px;font-size:9px}.hero{min-height:600px;padding-top:90px}.hero-index{margin-top:70px;font-size:8px}.library-section{padding:65px 16px 70px}.publication-card{grid-template-columns:1fr;padding:22px 18px;gap:26px}.cover-link{max-width:270px}.publication-info{padding:0}.section-heading{align-items:center}.count{font-size:8px}.metadata{gap:14px}.about-section{padding:70px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
