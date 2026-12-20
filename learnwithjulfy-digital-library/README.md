@@ -1,81 +1,39 @@
-# LearnWithJulfy Digital Library
+# LearnWithJulfy Digital Library — Admin Edition
 
-Luxury-style monthly publication archive built with Next.js 15 and designed for GitHub + Vercel deployment.
+Luxury navy-and-antique-gold monthly publication library with a private HTML publication manager.
 
-## Included
-- Responsive luxury navy-and-gold library landing page
-- First archived issue: LearnWithJulfy Volume 02
-- Original interactive HTML preserved without rewriting
-- Permanent issue URL: `/issues/2027-01/`
-- JSON-based publication catalogue for future monthly additions
-- SEO metadata and Open Graph basics
+## What changed
+- Private `/admin` dashboard with email/password login.
+- Upload `.html` publications (4 MB maximum; server uploads are subject to Vercel Function request limits), save as draft or publish.
+- Publish, unpublish, archive and restore publications. Archive is a reversible soft-delete.
+- Publication metadata is stored in Vercel Blob; HTML files are served from Vercel Blob's separate storage origin.
+- Public homepage lists published issues only. Draft and archived items are not listed in the public catalogue. Blob URLs are public to anyone who obtains the exact URL, so do not upload confidential material.
+- The previous static Volume 02 HTML has intentionally been removed from the public folder so the corrected edition can be uploaded later as a draft.
 
-## Requirements
-- Node.js 20.9 or newer
-- Git and a GitHub account
-- Vercel account
+## Vercel setup
+1. In the Vercel project, create a Blob store from Storage → Create Database → Blob.
+2. Connect the Blob store to this project and add `BLOB_READ_WRITE_TOKEN` to the Production, Preview and Development environments as needed.
+3. Add `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` in Project Settings → Environment Variables. Use a long unique password and a random session secret of at least 32 characters. Never put secrets in source files or commit them.
+4. Redeploy after setting the variables.
+5. Open `/admin/login` and sign in.
 
-## Run locally
+## Monthly publication workflow
+1. Sign in at `/admin/login`.
+2. Upload the final interactive HTML file and enter volume, title, subtitle, date and chapter count.
+3. Keep status as Draft while checking the Preview HTML link.
+4. Choose Publish only after the corrected file is approved.
+5. For a correction, upload the corrected HTML under the same volume/date; it replaces that publication's catalogue entry and stores a new Blob file.
+6. Archive hides an issue from the public catalogue. Restore returns it to Draft. Use Delete permanently on an archived item to remove its HTML blob and catalogue record.
+
+## Local development
 ```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000.
+Create `.env.local` from `.env.example` and add real credentials/tokens.
 
-## Production build
-```bash
-npm run build
-npm run start
-```
-
-## Deploy to GitHub
-1. Create a new empty GitHub repository named `learnwithjulfy-digital-library`.
-2. Extract this project ZIP.
-3. In the project directory, run:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial LearnWithJulfy Digital Library"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/learnwithjulfy-digital-library.git
-   git push -u origin main
-   ```
-4. Replace `YOUR-USERNAME` with your GitHub username.
-
-## Deploy to Vercel
-1. Sign in to Vercel using GitHub.
-2. Select **Add New → Project**.
-3. Import `learnwithjulfy-digital-library`.
-4. Framework preset: Next.js (auto-detected).
-5. Keep the default build settings and click **Deploy**.
-6. Vercel assigns a `.vercel.app` subdomain automatically.
-
-## Add a future monthly volume
-1. Create a folder under `public/issues/`, e.g. `public/issues/2027-02/`.
-2. Put that month's final interactive HTML file in the folder as `index.html`.
-3. Add a new entry at the top of `src/data/publications.json`:
-   ```json
-   {
-     "id": "vol-03-2027-02",
-     "slug": "2027-02",
-     "volume": "03",
-     "title": "Your next issue title",
-     "subtitle": "Your subtitle",
-     "description": "A short description of the issue.",
-     "publicationDate": "2027-02-01",
-     "displayDate": "১ ফেব্ৰুৱাৰী ২০২৭",
-     "language": "বাংলা",
-     "format": "Interactive HTML",
-     "access": "Free for Dawah",
-     "chapters": 10,
-     "readerUrl": "/issues/2027-02/"
-   }
-   ```
-4. Commit and push. Vercel automatically deploys the new issue.
-
-## Important publishing notes
-- The first issue is stored at `public/issues/2027-01/index.html`.
-- The issue's own internal links and interactive features are retained as supplied.
-- This starter uses static JSON data and does not require a database or admin login.
-- The library's cover is a CSS-designed catalogue representation; the original issue HTML remains the authoritative reading edition.
-- Before public launch, check the issue on desktop and mobile, especially any external media or embedded content.
+## Security notes
+- Admin routes require a signed, HTTP-only, secure-in-production session cookie.
+- Set the admin credentials only as Vercel environment variables.
+- HTML is hosted on Vercel Blob's separate origin, not served as same-origin admin content.
+- This starter uses a single-admin credential pair. Do not share the credentials.

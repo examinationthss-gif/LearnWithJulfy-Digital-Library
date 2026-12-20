@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { getPublications } from "../../../lib/publications";
+export async function GET(_req:Request,{params}:{params:Promise<{slug:string}>}){const {slug}=await params;const items=await getPublications();const item=items.find(p=>p.status==="published" && `${p.publicationDate.slice(0,7)}-vol-${p.volume}`===slug);if(!item)return new NextResponse("Publication not found",{status:404});return NextResponse.redirect(item.blobUrl,302);}
